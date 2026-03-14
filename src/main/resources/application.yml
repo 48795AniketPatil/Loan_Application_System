@@ -1,0 +1,32 @@
+spring:
+  datasource:
+    # jdbc:h2:file              → use FILE-based H2, data persists on disk
+    # C:/Users/EIS/...          → ABSOLUTE Windows path to your project's data folder
+    #                             H2 will create this folder automatically on first run
+    # loandb                    → database name, file saved as loandb.mv.db at above path
+    # DB_CLOSE_DELAY=-1         → keep DB alive as long as JVM is running
+    # DB_CLOSE_ON_EXIT=FALSE    → do NOT wipe DB when Spring app shuts down
+    url: jdbc:h2:file:C:/Users/EIS/loan-application-system/data/loandb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  h2:
+    console:
+      enabled: true         # enables H2 browser UI
+      path: /h2-console     # access at: http://localhost:8085/h2-console
+      # JDBC URL to enter in console: jdbc:h2:file:C:/Users/EIS/loan-application-system/data/loandb
+
+  jpa:
+    hibernate:
+      # update → creates tables on first run, retains all data on subsequent runs
+      #          only adds new columns if you modify your models — never drops rows
+      ddl-auto: update
+    show-sql: true          # prints every SQL query in IntelliJ console
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+        format_sql: true    # pretty-prints SQL output in console
+
+server:
+  port: 8085

@@ -1,0 +1,18 @@
+# Maven build output
+target/
+
+# H2 database files — don't push local DB to GitHub
+data/
+
+# IntelliJ project files
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Application secrets (if you add MySQL passwords later)
+application-prod.yml
